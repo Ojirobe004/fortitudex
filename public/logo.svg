@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B00" />
+      <stop offset="100%" stop-color="#FF3C00" />
+    </linearGradient>
+  </defs>
+  <!-- Background Shield or Rounded Hexagon representing FORTITUDE -->
+  <rect x="5" y="5" width="90" height="90" rx="24" fill="#111111" />
+  
+  <!-- Outer accent line -->
+  <rect x="8" y="8" width="84" height="84" rx="21" stroke="url(#logoGrad)" stroke-width="2" stroke-opacity="0.2" />
+  
+  <!-- Interlocking Monogram - FX -->
+  <path d="M28 28 H65 V42 H42 V52 H60 V64 H42 V72 H28 Z" fill="url(#logoGrad)" />
+  <path d="M42 52 L62 72 H75 L52 46 L68 28 H55 Z" fill="#FFFFFF" />
+</svg>

@@ -12,8 +12,8 @@
     
     <!-- Aesthetic Styling & Indexing Signals -->
     <meta name="theme-color" content="#FAF9F6" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%23FF4D00%22/></svg>">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%23FF4D00%22/></svg>">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/favicon.svg">
     <meta name="google-site-verification" content="placeholder_search_console_signal_verification_meta_tag" />
 
     <!-- Open Graph & Social Cards Meta -->
@@ -126,8 +126,8 @@
 
     <!-- FIXED IMMERSIVE BRAND HEADER -->
     <header class="fixed top-0 left-0 w-full z-[100] px-6 md:px-12 py-6 flex justify-between items-center bg-gradient-to-b from-[#FAF9F6] via-[#FAF9F6]/80 to-transparent">
-      <div class="flex items-center gap-3">
-        <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-[#FF4D00] to-[#FF9100] animate-pulse"></div>
+      <div class="flex items-center gap-2.5">
+        <img src="/logo.svg" alt="FortitudeX Logo" class="w-7 h-7 object-contain rounded-lg" referrerpolicy="no-referrer" />
         <a href="/" class="text-lg font-sans font-bold tracking-tight uppercase text-neutral-900 hover:opacity-80 transition-opacity">
           FORTITUDE<span class="text-[#FF4D00]">X</span>
         </a>
@@ -180,8 +180,10 @@
       <!-- CLIENT TRUST BADGES STRIP -->
       <section class="px-6 md:px-12 py-8 max-w-6xl mx-auto bento-reveal border-t border-neutral-200/20">
         <div class="flex flex-col md:flex-row items-center justify-between gap-6 opacity-75">
-          <span class="text-[10px] font-mono tracking-widest text-neutral-400 uppercase select-none">[ ACCREDITED ENTERPRISE CLIENTS ]</span>
-          <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 font-mono font-bold text-xs text-neutral-600 tracking-tighter">
+          <span class="text-[10px] font-mono tracking-widest text-neutral-400 uppercase select-none text-center md:text-left">[ ACCREDITED ENTERPRISE CLIENTS ]</span>
+          
+          <!-- Desktop Version -->
+          <div class="hidden md:flex flex-wrap items-center justify-center gap-x-10 gap-y-4 font-mono font-bold text-xs text-neutral-600 tracking-tighter">
             <div class="flex items-center gap-1.5">
               <i data-lucide="trending-up" class="w-3.5 h-3.5 text-[#FF4D00]"></i> APEX.HOLDINGS
             </div>
@@ -198,13 +200,54 @@
               <i data-lucide="layers" class="w-3.5 h-3.5 text-[#FF4D00]"></i> MONOLITH_MEDIA
             </div>
           </div>
+
+          <!-- Mobile Version: Seamless Horizontal Infinite Marquee -->
+          <div class="md:hidden mobile-marquee-container w-full">
+            <div class="mobile-marquee-track font-mono font-bold text-xs text-neutral-600 tracking-tighter gap-10">
+              <div class="flex items-center gap-10">
+                <div class="flex items-center gap-1.5 whitespace-nowrap">
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5 text-[#FF4D00]"></i> APEX.HOLDINGS
+                </div>
+                <div class="flex items-center gap-1.5 whitespace-nowrap">
+                  <i data-lucide="activity" class="w-3.5 h-3.5 text-[#FF4D00]"></i> VERTEX.DIGITAL
+                </div>
+                <div class="flex items-center gap-1.5 whitespace-nowrap">
+                  <i data-lucide="globe" class="w-3.5 h-3.5 text-[#FF4D00]"></i> NEXUS_GLOBAL
+                </div>
+                <div class="flex items-center gap-1.5 whitespace-nowrap">
+                  <i data-lucide="cpu" class="w-3.5 h-3.5 text-[#FF4D00]"></i> KINETIC_ALGO
+                </div>
+                <div class="flex items-center gap-1.5 whitespace-nowrap">
+                  <i data-lucide="layers" class="w-3.5 h-3.5 text-[#FF4D00]"></i> MONOLITH_MEDIA
+                </div>
+              </div>
+              <!-- Duplicate set -->
+              <div class="flex items-center gap-10">
+                <div class="flex items-center gap-1.5 whitespace-nowrap">
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5 text-[#FF4D00]"></i> APEX.HOLDINGS
+                </div>
+                <div class="flex items-center gap-1.5 whitespace-nowrap">
+                  <i data-lucide="activity" class="w-3.5 h-3.5 text-[#FF4D00]"></i> VERTEX.DIGITAL
+                </div>
+                <div class="flex items-center gap-1.5 whitespace-nowrap">
+                  <i data-lucide="globe" class="w-3.5 h-3.5 text-[#FF4D00]"></i> NEXUS_GLOBAL
+                </div>
+                <div class="flex items-center gap-1.5 whitespace-nowrap">
+                  <i data-lucide="cpu" class="w-3.5 h-3.5 text-[#FF4D00]"></i> KINETIC_ALGO
+                </div>
+                <div class="flex items-center gap-1.5 whitespace-nowrap">
+                  <i data-lucide="layers" class="w-3.5 h-3.5 text-[#FF4D00]"></i> MONOLITH_MEDIA
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- LIVE STATISTICS ENGINE -->
       <section class="px-6 md:px-12 py-12 max-w-6xl mx-auto border-y border-neutral-200/40 bg-neutral-100/30 bento-reveal backdrop-blur-md rounded-2xl my-6">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-          
+        <!-- Desktop Version -->
+        <div class="hidden md:grid grid-cols-4 gap-8">
           <div class="flex flex-col">
             <span class="text-[10px] font-mono text-neutral-400 uppercase tracking-widest mb-1.5">[ AD VOLUME ]</span>
             <div class="flex items-baseline gap-1">
@@ -236,7 +279,81 @@
             </div>
             <p class="text-xs text-neutral-400 font-sans mt-2">Average score achieved in strict Google performance metrics.</p>
           </div>
+        </div>
 
+        <!-- Mobile Version: Horizontal Infinite Scroll Marquee -->
+        <div class="md:hidden mobile-marquee-container w-full">
+          <div class="mobile-marquee-track gap-8">
+            <!-- Set 1 -->
+            <div class="flex gap-8">
+              <div class="flex flex-col w-[150px] flex-shrink-0">
+                <span class="text-[8px] font-mono text-neutral-400 uppercase tracking-widest mb-1">[ AD VOLUME ]</span>
+                <div class="flex items-baseline gap-1">
+                  <span class="counter-stat text-2xl font-mono font-extrabold tracking-tight text-gray-900" data-prefix="$" data-target="2.4" data-suffix="M+">$0M+</span>
+                </div>
+                <p class="text-[9.5px] text-neutral-400 font-sans mt-1 leading-snug">Paid ad spend successfully managed for brands.</p>
+              </div>
+
+              <div class="flex flex-col w-[150px] flex-shrink-0">
+                <span class="text-[8px] font-mono text-neutral-400 uppercase tracking-widest mb-1">[ AVERAGE ROAS ]</span>
+                <div class="flex items-baseline gap-1">
+                  <span class="counter-stat text-2xl font-mono font-extrabold tracking-tight text-gray-900" data-prefix="+" data-target="184" data-suffix="%">+0%</span>
+                </div>
+                <p class="text-[9.5px] text-neutral-400 font-sans mt-1 leading-snug">YOY increase in direct digital revenue generated.</p>
+              </div>
+
+              <div class="flex flex-col w-[150px] flex-shrink-0">
+                <span class="text-[8px] font-mono text-neutral-400 uppercase tracking-widest mb-1">[ ATTENTION HOOKS ]</span>
+                <div class="flex items-baseline gap-1">
+                  <span class="counter-stat text-2xl font-mono font-extrabold tracking-tight text-gray-900" data-target="140" data-suffix="M+">0M+</span>
+                </div>
+                <p class="text-[9.5px] text-neutral-400 font-sans mt-1 leading-snug">Combined short-form video impressions across socials.</p>
+              </div>
+
+              <div class="flex flex-col w-[150px] flex-shrink-0">
+                <span class="text-[8px] font-mono text-neutral-400 uppercase tracking-widest mb-1">[ SYSTEM GRADE ]</span>
+                <div class="flex items-baseline gap-1">
+                  <span class="counter-stat text-2xl font-mono font-extrabold tracking-tight text-[#FF4D00]" data-target="100" data-suffix="/100">0/100</span>
+                </div>
+                <p class="text-[9.5px] text-neutral-400 font-sans mt-1 leading-snug">Average score achieved in Google performance metrics.</p>
+              </div>
+            </div>
+
+            <!-- Duplicate Set for Seamless Loop -->
+            <div class="flex gap-8">
+              <div class="flex flex-col w-[150px] flex-shrink-0">
+                <span class="text-[8px] font-mono text-neutral-400 uppercase tracking-widest mb-1">[ AD VOLUME ]</span>
+                <div class="flex items-baseline gap-1">
+                  <span class="counter-stat text-2xl font-mono font-extrabold tracking-tight text-gray-900" data-prefix="$" data-target="2.4" data-suffix="M+">$0M+</span>
+                </div>
+                <p class="text-[9.5px] text-neutral-400 font-sans mt-1 leading-snug">Paid ad spend successfully managed for brands.</p>
+              </div>
+
+              <div class="flex flex-col w-[150px] flex-shrink-0">
+                <span class="text-[8px] font-mono text-neutral-400 uppercase tracking-widest mb-1">[ AVERAGE ROAS ]</span>
+                <div class="flex items-baseline gap-1">
+                  <span class="counter-stat text-2xl font-mono font-extrabold tracking-tight text-gray-900" data-prefix="+" data-target="184" data-suffix="%">+0%</span>
+                </div>
+                <p class="text-[9.5px] text-neutral-400 font-sans mt-1 leading-snug">YOY increase in direct digital revenue generated.</p>
+              </div>
+
+              <div class="flex flex-col w-[150px] flex-shrink-0">
+                <span class="text-[8px] font-mono text-neutral-400 uppercase tracking-widest mb-1">[ ATTENTION HOOKS ]</span>
+                <div class="flex items-baseline gap-1">
+                  <span class="counter-stat text-2xl font-mono font-extrabold tracking-tight text-gray-900" data-target="140" data-suffix="M+">0M+</span>
+                </div>
+                <p class="text-[9.5px] text-neutral-400 font-sans mt-1 leading-snug">Combined short-form video impressions across socials.</p>
+              </div>
+
+              <div class="flex flex-col w-[150px] flex-shrink-0">
+                <span class="text-[8px] font-mono text-neutral-400 uppercase tracking-widest mb-1">[ SYSTEM GRADE ]</span>
+                <div class="flex items-baseline gap-1">
+                  <span class="counter-stat text-2xl font-mono font-extrabold tracking-tight text-[#FF4D00]" data-target="100" data-suffix="/100">0/100</span>
+                </div>
+                <p class="text-[9.5px] text-neutral-400 font-sans mt-1 leading-snug">Average score achieved in Google performance metrics.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -467,6 +584,73 @@
         </div>
       </section>
 
+      <!-- TESTIMONIALS SECTION -->
+      <section class="px-6 md:px-12 py-16 max-w-6xl mx-auto bento-reveal [stagger-reveal] border-t border-neutral-200/25">
+        <div class="mb-12 text-left">
+          <span class="text-xs font-mono text-neutral-400 uppercase tracking-widest">[ TESTED PARTNERSHIP OUTCOMES ]</span>
+          <h2 class="text-3xl md:text-4xl font-sans font-extrabold tracking-tight text-gray-900 mt-1 uppercase">Proven Conversion Feedback</h2>
+        </div>
+
+        <div class="flex overflow-x-auto snap-x snap-mandatory pb-4 md:grid md:grid-cols-3 gap-6 md:gap-8 no-scrollbar scroll-smooth">
+          <!-- CARD 1 -->
+          <div class="border border-neutral-200 bg-white p-8 rounded-2xl flex flex-col justify-between hover:border-neutral-400 transition-colors shadow-sm stagger-reveal w-[280px] sm:w-[320px] md:w-auto flex-shrink-0 snap-start">
+            <div>
+              <div class="text-[#FF4D00] text-3.5xl font-serif mb-4 leading-none">“</div>
+              <p class="text-xs md:text-sm text-neutral-600 leading-relaxed font-sans text-left mb-6 font-medium italic">
+                The load speed gains alone boosted our checkout conversions by 31.8% in the first week. Hand-coded architecture is simply incomparable to bloated landing page builders.
+              </p>
+            </div>
+            <div class="flex items-center gap-3.5 pt-4 border-t border-neutral-100">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#FF4D00]/10 to-[#FF4D00]/20 text-[#FF4D00] font-mono font-bold text-xs uppercase flex items-center justify-center tracking-tight flex-shrink-0">
+                JC
+              </div>
+              <div class="text-left">
+                <h4 class="text-xs font-sans font-black uppercase text-gray-900">Jason Cole</h4>
+                <p class="text-[10px] font-mono text-neutral-400 uppercase font-bold mt-0.5">Head of Growth, VertexLabs</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 2 -->
+          <div class="border border-neutral-200 bg-white p-8 rounded-2xl flex flex-col justify-between hover:border-neutral-400 transition-colors shadow-sm stagger-reveal w-[280px] sm:w-[320px] md:w-auto flex-shrink-0 snap-start">
+            <div>
+              <div class="text-[#FF4D00] text-3.5xl font-serif mb-4 leading-none">“</div>
+              <p class="text-xs md:text-sm text-neutral-600 leading-relaxed font-sans text-left mb-6 font-medium italic">
+                Most agencies send fluff impression stats. FortitudeX delivered a complete customer acquisition terminal that directly tracks real-time ROAS. This is actual enterprise engineering.
+              </p>
+            </div>
+            <div class="flex items-center gap-3.5 pt-4 border-t border-neutral-100">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#FF4D00]/10 to-[#FF4D00]/20 text-[#FF4D00] font-mono font-bold text-xs uppercase flex items-center justify-center tracking-tight flex-shrink-0">
+                SB
+              </div>
+              <div class="text-left">
+                <h4 class="text-xs font-sans font-black uppercase text-gray-900">Sarah Bailey</h4>
+                <p class="text-[10px] font-mono text-neutral-400 uppercase font-bold mt-0.5">Chief Executive, NexaFlow Corp</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 3 -->
+          <div class="border border-neutral-200 bg-white p-8 rounded-2xl flex flex-col justify-between hover:border-neutral-400 transition-colors shadow-sm stagger-reveal w-[280px] sm:w-[320px] md:w-auto flex-shrink-0 snap-start">
+            <div>
+              <div class="text-[#FF4D00] text-3.5xl font-serif mb-4 leading-none">“</div>
+              <p class="text-xs md:text-sm text-neutral-600 leading-relaxed font-sans text-left mb-6 font-medium italic">
+                We saw 4.2M views on our organic Tik Tok campaign matching their 3-second hook structure. They don't just write scripts, they build commercial attention loops.
+              </p>
+            </div>
+            <div class="flex items-center gap-3.5 pt-4 border-t border-neutral-100">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#FF4D00]/10 to-[#FF4D00]/20 text-[#FF4D00] font-mono font-bold text-xs uppercase flex items-center justify-center tracking-tight flex-shrink-0">
+                MR
+              </div>
+              <div class="text-left">
+                <h4 class="text-xs font-sans font-black uppercase text-gray-900">Marcus Reed</h4>
+                <p class="text-[10px] font-mono text-neutral-400 uppercase font-bold mt-0.5">VP Marketing, PrismRetail</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- FAQ SECTION -->
       <section class="px-6 md:px-12 py-16 max-w-6xl mx-auto bento-reveal border-t border-neutral-200/25">
         <div class="mb-12 text-left">
@@ -479,7 +663,7 @@
           <div class="border border-neutral-200 bg-white rounded-2xl overflow-hidden transition-all duration-300">
             <button class="faq-trigger w-full px-6 py-5 flex justify-between items-center text-left text-base font-bold font-sans text-gray-900 uppercase cursor-pointer min-h-[44px]">
               <span>How does FortitudeX guarantee customer conversion lifts?</span>
-              <span class="faq-icon text-[#FF4D00] font-mono transition-transform duration-300 text-lg">+</span>
+              <i data-lucide="chevron-down" class="faq-icon text-[#FF4D00] w-5 h-5 transition-transform duration-300 flex-shrink-0"></i>
             </button>
             <div class="faq-panel max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
               <div class="px-6 pb-5 text-sm text-neutral-500 font-sans leading-relaxed">
@@ -492,7 +676,7 @@
           <div class="border border-neutral-200 bg-white rounded-2xl overflow-hidden transition-all duration-300">
             <button class="faq-trigger w-full px-6 py-5 flex justify-between items-center text-left text-base font-bold font-sans text-gray-900 uppercase cursor-pointer min-h-[44px]">
               <span>Why is clean custom-code superior to standard drag-and-drop landing pages?</span>
-              <span class="faq-icon text-[#FF4D00] font-mono transition-transform duration-300 text-lg">+</span>
+              <i data-lucide="chevron-down" class="faq-icon text-[#FF4D00] w-5 h-5 transition-transform duration-300 flex-shrink-0"></i>
             </button>
             <div class="faq-panel max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
               <div class="px-6 pb-5 text-sm text-neutral-500 font-sans leading-relaxed">
@@ -505,7 +689,7 @@
           <div class="border border-neutral-200 bg-white rounded-2xl overflow-hidden transition-all duration-300">
             <button class="faq-trigger w-full px-6 py-5 flex justify-between items-center text-left text-base font-bold font-sans text-gray-900 uppercase cursor-pointer min-h-[44px]">
               <span>Do we need to sign a binding multi-month retainer lease?</span>
-              <span class="faq-icon text-[#FF4D00] font-mono transition-transform duration-300 text-lg">+</span>
+              <i data-lucide="chevron-down" class="faq-icon text-[#FF4D00] w-5 h-5 transition-transform duration-300 flex-shrink-0"></i>
             </button>
             <div class="faq-panel max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
               <div class="px-6 pb-5 text-sm text-neutral-500 font-sans leading-relaxed">
@@ -518,7 +702,7 @@
           <div class="border border-neutral-200 bg-white rounded-2xl overflow-hidden transition-all duration-300">
             <button class="faq-trigger w-full px-6 py-5 flex justify-between items-center text-left text-base font-bold font-sans text-gray-900 uppercase cursor-pointer min-h-[44px]">
               <span>What is the turnaround time to deploy our campaigns?</span>
-              <span class="faq-icon text-[#FF4D00] font-mono transition-transform duration-300 text-lg">+</span>
+              <i data-lucide="chevron-down" class="faq-icon text-[#FF4D00] w-5 h-5 transition-transform duration-300 flex-shrink-0"></i>
             </button>
             <div class="faq-panel max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
               <div class="px-6 pb-5 text-sm text-neutral-500 font-sans leading-relaxed">

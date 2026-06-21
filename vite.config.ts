@@ -16,6 +16,7 @@ export default defineConfig(() => {
           main: path.resolve(__dirname, 'index.html'),
           solutions: path.resolve(__dirname, 'solutions.html'),
           showcase: path.resolve(__dirname, 'showcase.html'),
+          about: path.resolve(__dirname, 'about.html'),
           terminal: path.resolve(__dirname, 'terminal.html'),
         },
       },

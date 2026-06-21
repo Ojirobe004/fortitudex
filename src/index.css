@@ -106,3 +106,137 @@ html.lenis {
   transform: translateY(100%);
   pointer-events: none;
 }
+
+/* Infinite Marquee animations only on mobile */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.mobile-marquee-container {
+  overflow: hidden;
+  width: 100%;
+}
+
+.mobile-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 25s linear infinite;
+  user-select: none;
+}
+
+.mobile-marquee-track:hover,
+.mobile-marquee-track:active {
+  animation-play-state: paused;
+}
+
+/* Custom Interactive Cursor for Desktop */
+.custom-cursor-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #FF4D00;
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate3d(-50%, -50%, 0);
+  pointer-events: none;
+  z-index: 10000;
+  will-change: transform;
+  transition: width 0.2s cubic-bezier(0.25, 1, 0.5, 1), height 0.2s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.2s;
+  opacity: 0;
+}
+
+.custom-cursor-ring {
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid #FF4D00;
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate3d(-50%, -50%, 0);
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+  transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1), height 0.3s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s, background-color 0.3s;
+  opacity: 0;
+}
+
+/* Hover States for Interactive Elements */
+.custom-cursor-ring.cursor-hover {
+  width: 44px;
+  height: 44px;
+  border-color: #FF4D00;
+  background-color: rgba(255, 77, 0, 0.08);
+}
+
+.custom-cursor-dot.cursor-hover {
+  width: 10px;
+  height: 10px;
+  background-color: #FF4D00;
+}
+
+/* Special hover state for text containers or interactive cards to give dynamic vibes */
+.custom-cursor-ring.cursor-card-hover {
+  width: 56px;
+  height: 56px;
+  border-color: rgba(26, 26, 26, 0.2);
+  background-color: rgba(255, 77, 0, 0.04);
+}
+
+/* Click/Active State */
+.custom-cursor-ring.cursor-active {
+  width: 16px;
+  height: 16px;
+  background-color: rgba(255, 77, 0, 0.25);
+  border-color: #FF4D00;
+}
+
+.custom-cursor-dot.cursor-active {
+  width: 4px;
+  height: 4px;
+}
+
+/* Only hide default cursor on computers with fine precision pointers */
+@media (pointer: fine) {
+  body, html {
+    cursor: none;
+  }
+  a, button, input, select, textarea, [role="button"], .cursor-pointer {
+    cursor: none !important;
+  }
+}
+
+/* Force Header and Brand Logo Visibility on Mobile & Desktop alike */
+header {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  z-index: 500 !important; /* Above loaders/navigation but under transition-wipe (10000) */
+}
+
+header img,
+header a {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+header img {
+  width: 1.75rem !important; /* w-7 */
+  height: 1.75rem !important; /* h-7 */
+  min-width: 1.75rem !important;
+  min-height: 1.75rem !important;
+  object-contain: contain;
+}
+
+/* Custom Utility for Bottom Floating Thumb Dock Navigation */
+.z-45 {
+  z-index: 999 !important; /* Force on top of regular page content & footers on mobile devices */
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+

@@ -6,6 +6,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize general behaviors on first load
   initLenis();
+  initCustomCursor();
   initPageInteractions();
   initBarbaTransition();
 });
@@ -51,6 +52,9 @@ function initPageInteractions() {
   
   // Initialize Lazy Hydration for below-the-fold elements
   initLazyHydration();
+  
+  // Bind interactive elements to custom cursor hover actions
+  bindCursorEvents();
 }
 
 // Lazy Hydration Observer Engine
@@ -138,9 +142,15 @@ function hydrateComponent(container) {
     initWorkFilters(container);
   }
 
+  // Custom styled dropdown selectors
+  initCustomSelects(container);
+
   // Scroll Entrance Reveals
   initIntersectionReveals(container);
   animateEntranceElements(container);
+
+  // Bind any newly hydrated interactive elements
+  bindCursorEvents(container);
 }
 
 // Counting up live statistics with GSAP
@@ -664,18 +674,18 @@ function initFaqAccordion(container) {
         const t = p.previousElementSibling;
         if (t) {
           const ic = t.querySelector('.faq-icon');
-          if (ic) ic.textContent = '+';
+          if (ic) ic.style.transform = 'rotate(0deg)';
           t.parentElement.classList.remove('border-[#FF4D00]');
         }
       });
 
       if (!isOpen) {
         panel.style.maxHeight = panel.scrollHeight + 'px';
-        if (icon) icon.textContent = '−';
+        if (icon) icon.style.transform = 'rotate(180deg)';
         trigger.parentElement.classList.add('border-[#FF4D00]');
       } else {
         panel.style.maxHeight = '0px';
-        if (icon) icon.textContent = '+';
+        if (icon) icon.style.transform = 'rotate(0deg)';
         trigger.parentElement.classList.remove('border-[#FF4D00]');
       }
     });
@@ -837,6 +847,120 @@ function initBriefingForm(container) {
 
     window.location.href = `mailto:partners@fortitudex.com?subject=${subject}&body=${body}`;
   });
+}
+
+// Convert native dropdown controls into high-fidelity custom components
+function initCustomSelects(container) {
+  const root = container || document;
+  const selectElements = root.querySelectorAll('select');
+  
+  selectElements.forEach(select => {
+    if (select.dataset.customSelectInitialized) return;
+    select.dataset.customSelectInitialized = 'true';
+    
+    // Hide native select
+    select.style.display = 'none';
+    
+    // Create custom styled wrapper
+    const wrapper = document.createElement('div');
+    wrapper.className = 'relative w-full custom-select-wrapper';
+    
+    // Push wrapper into markup
+    select.parentNode.insertBefore(wrapper, select);
+    wrapper.appendChild(select);
+    
+    // Trigger Button matching form field design exactly
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'w-full bg-[#FAF9F6] border border-neutral-300 rounded-xl px-3.5 py-3 text-xs font-mono font-medium flex justify-between items-center cursor-pointer min-h-[44px] transition-colors focus:border-[#FF4D00] focus:outline-none';
+    
+    const triggerText = document.createElement('span');
+    const selectedOpt = select.querySelector('option[selected]') || select.options[select.selectedIndex] || select.options[0];
+    triggerText.textContent = selectedOpt ? selectedOpt.textContent : 'Select parameter';
+    triggerText.className = 'text-left text-neutral-800';
+    trigger.appendChild(triggerText);
+    
+    const iconSpan = document.createElement('span');
+    iconSpan.className = 'text-neutral-400 flex items-center transition-transform duration-200 pointer-events-none';
+    iconSpan.innerHTML = '<i data-lucide="chevron-down" class="w-4 h-4"></i>';
+    trigger.appendChild(iconSpan);
+    
+    wrapper.appendChild(trigger);
+    
+    // Elevated Dropdown popover
+    const cardList = document.createElement('div');
+    cardList.className = 'absolute left-0 mt-1.5 w-full bg-white border border-neutral-200 rounded-xl shadow-xl z-55 py-1 hidden max-h-60 overflow-y-auto';
+    
+    Array.from(select.options).forEach((opt, idx) => {
+      const optionBtn = document.createElement('div');
+      optionBtn.className = 'w-full text-left px-3.5 py-3 text-xs font-mono font-medium hover:bg-[#FF4D00]/5 hover:text-[#FF4D00] border-b border-neutral-100 last:border-b-0 cursor-pointer min-h-[44px] flex items-center transition-all duration-200';
+      optionBtn.textContent = opt.textContent;
+      optionBtn.dataset.value = opt.value;
+      
+      if (idx === select.selectedIndex) {
+        optionBtn.classList.add('bg-[#FF4D00]/5', 'text-[#FF4D00]', 'font-bold');
+      } else {
+        optionBtn.classList.add('text-neutral-600');
+      }
+      
+      optionBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        
+        select.value = opt.value;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        
+        triggerText.textContent = opt.textContent;
+        
+        cardList.querySelectorAll('div').forEach(child => {
+          child.classList.remove('bg-[#FF4D00]/5', 'text-[#FF4D00]', 'font-bold');
+          child.classList.add('text-neutral-600');
+        });
+        optionBtn.classList.add('bg-[#FF4D00]/5', 'text-[#FF4D00]', 'font-bold');
+        optionBtn.classList.remove('text-neutral-600');
+        
+        cardList.classList.add('hidden');
+        iconSpan.style.transform = 'rotate(0deg)';
+      });
+      
+      cardList.appendChild(optionBtn);
+    });
+    
+    wrapper.appendChild(cardList);
+    
+    // Toggle triggers
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      
+      // Close other open select lists first
+      document.querySelectorAll('.custom-select-wrapper').forEach(w => {
+        if (w !== wrapper) {
+          const wList = w.querySelector('div');
+          const wIcon = w.querySelector('button span:last-child');
+          if (wList) wList.classList.add('hidden');
+          if (wIcon) wIcon.style.transform = 'rotate(0deg)';
+        }
+      });
+      
+      const isClosed = cardList.classList.contains('hidden');
+      if (isClosed) {
+        cardList.classList.remove('hidden');
+        iconSpan.style.transform = 'rotate(180deg)';
+      } else {
+        cardList.classList.add('hidden');
+        iconSpan.style.transform = 'rotate(0deg)';
+      }
+    });
+    
+    // Click outside handler
+    document.addEventListener('click', () => {
+      cardList.classList.add('hidden');
+      iconSpan.style.transform = 'rotate(0deg)';
+    });
+  });
+  
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+  }
 }
 
 // Top progress load bar controller
@@ -1019,3 +1143,148 @@ function initBarbaTransition() {
     });
   }
 }
+
+// Custom Interactive Cursor Orchestrator
+let cursorDot = null;
+let cursorRing = null;
+let mouseX = 0;
+let mouseY = 0;
+let lastMouseX = 0;
+let lastMouseY = 0;
+let isCursorInitialized = false;
+
+export function initCustomCursor() {
+  // Gracefully avoid initialization on touch screens
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+  if (isCursorInitialized) return;
+  isCursorInitialized = true;
+
+  // Append cursor elements
+  cursorDot = document.createElement('div');
+  cursorDot.className = 'custom-cursor-dot';
+  cursorDot.id = 'custom-cursor-dot';
+
+  cursorRing = document.createElement('div');
+  cursorRing.className = 'custom-cursor-ring';
+  cursorRing.id = 'custom-cursor-ring';
+
+  document.body.appendChild(cursorDot);
+  document.body.appendChild(cursorRing);
+
+  // Mouse move listener to update coordinates
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    if (cursorDot.style.opacity === '0' || !cursorDot.style.opacity) {
+      cursorDot.style.opacity = '1';
+      cursorRing.style.opacity = '1';
+    }
+  });
+
+  // Fade out cursor when mouse exits screen
+  document.addEventListener('mouseleave', () => {
+    if (cursorDot && cursorRing) {
+      cursorDot.style.opacity = '0';
+      cursorRing.style.opacity = '0';
+    }
+  });
+
+  // Re-fade back in when key mouse returns
+  document.addEventListener('mouseenter', () => {
+    if (cursorDot && cursorRing) {
+      cursorDot.style.opacity = '1';
+      cursorRing.style.opacity = '1';
+    }
+  });
+
+  // Handle high-speed GSAP Quicksetters for subpixel positioning, with custom fallback fallback
+  if (typeof gsap !== 'undefined') {
+    const setDotX = gsap.quickSetter(cursorDot, "x", "px");
+    const setDotY = gsap.quickSetter(cursorDot, "y", "px");
+    const setRingX = gsap.quickSetter(cursorRing, "x", "px");
+    const setRingY = gsap.quickSetter(cursorRing, "y", "px");
+
+    const ringPos = { x: 0, y: 0 };
+
+    gsap.ticker.add(() => {
+      // Snappy center tracking for the internal dot
+      setDotX(mouseX);
+      setDotY(mouseY);
+
+      // Interpolated lazy translation for the springy ring tracking
+      ringPos.x += (mouseX - ringPos.x) * 0.16;
+      ringPos.y += (mouseY - ringPos.y) * 0.16;
+      setRingX(ringPos.x);
+      setRingY(ringPos.y);
+    });
+  } else {
+    // Lightweight subpixel fallback loop
+    let ringX = 0;
+    let ringY = 0;
+
+    function renderLoop() {
+      if (cursorDot && cursorRing) {
+        cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate3d(-50%, -50%, 0)`;
+        
+        ringX += (mouseX - ringX) * 0.16;
+        ringY += (mouseY - ringY) * 0.16;
+        cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate3d(-50%, -50%, 0)`;
+      }
+      requestAnimationFrame(renderLoop);
+    }
+    requestAnimationFrame(renderLoop);
+  }
+}
+
+export function bindCursorEvents(container) {
+  // Avoid registering coarse pointers
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+  if (!cursorDot || !cursorRing) return;
+
+  const root = container || document;
+
+  // General interactive elements
+  const interactives = root.querySelectorAll('a, button, input:not([type="hidden"]), select, textarea, [role="button"], .cursor-pointer, .interactive-trigger');
+  
+  interactives.forEach(el => {
+    if (el.dataset.cursorBound) return;
+    el.dataset.cursorBound = 'true';
+
+    el.addEventListener('mouseenter', () => {
+      cursorDot.classList.add('cursor-hover');
+      cursorRing.classList.add('cursor-hover');
+    });
+
+    el.addEventListener('mouseleave', () => {
+      cursorDot.classList.remove('cursor-hover');
+      cursorRing.classList.remove('cursor-hover');
+    });
+
+    el.addEventListener('mousedown', () => {
+      cursorDot.classList.add('cursor-active');
+      cursorRing.classList.add('cursor-active');
+    });
+
+    el.addEventListener('mouseup', () => {
+      cursorDot.classList.remove('cursor-active');
+      cursorRing.classList.remove('cursor-active');
+    });
+  });
+
+  // Oversized hover bounds for containers and large responsive bento blocks
+  const cards = root.querySelectorAll('.interactive-hover-card, .bento-reveal, .solutions-card, .case-study-hero');
+  cards.forEach(el => {
+    if (el.dataset.cursorCardBound) return;
+    el.dataset.cursorCardBound = 'true';
+
+    el.addEventListener('mouseenter', () => {
+      cursorRing.classList.add('cursor-card-hover');
+    });
+
+    el.addEventListener('mouseleave', () => {
+      cursorRing.classList.remove('cursor-card-hover');
+    });
+  });
+}
+
