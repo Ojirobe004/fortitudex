@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #FAF9F6;
+  --color-brand-surface: #F4F4F6;
+  --color-brand-orange-start: #FF4D00;
+  --color-brand-orange-end: #FF9100;
+  
+  --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* Smooth Scrolling & Performance Optimization */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Optimize animations using hardware acceleration hints */
+.interactive-hover-card,
+.terminal-row,
+.bottom-dock-nav-item,
+.hover\:-translate-y-1,
+.group-hover\:scale-105,
+.bento-reveal,
+.faq-icon,
+.faq-panel,
+.transition-wipe {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Custom CSS Scrollbar & Utilities */
+body {
+  background-color: #FAF9F6;
+  color: #1a1a1a;
+  overflow-x: hidden;
+  font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  padding-bottom: 76px; /* Compensate for the floating bottom dock height on mobile devices */
+}
+
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 0px;
+  }
+}
+
+/* Lenis Custom Smooth Scrolling */
+html.lenis {
+  height: auto;
+}
+
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis-smooth [data-lenis-prevent] {
+  overflow: clip;
+}
+
+.lenis-target {
+  scroll-behavior: auto !important;
+}
+
+/* Custom SVG Noise Layer */
+.noise-overlay {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  right: -50%;
+  bottom: -50%;
+  width: 200%;
+  height: 200%;
+  background: transparent url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.025'/%3E%3C/svg%3E") repeat;
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Custom card deck scroll transitions for mobile stack */
+.card-deck-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Hide scrollbar for peek-and-snap */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Barba.js wipe transition overlays */
+.transition-wipe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(135deg, #FF4D00 0%, #FF9100 100%);
+  z-index: 10000;
+  transform: translateY(100%);
+  pointer-events: none;
+}

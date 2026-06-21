@@ -1,0 +1,6 @@
+{
+  "name": "FortitudeX",
+  "description": "Digital media and growth engine agency built with pure semantic HTML5, custom Tailwind CSS, GSAP, and Barba.js for fluid, high-end page transitions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
